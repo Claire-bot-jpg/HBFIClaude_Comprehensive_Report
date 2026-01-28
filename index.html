@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBFI Strategic Report 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1A4D2E;
+            --primary-light: #2D6A4F;
+            --accent: #E07A5F;
+            --accent-light: #F4A261;
+            --dark: #1D1D1D;
+            --gray: #6B6B6B;
+            --light-gray: #F5F5F5;
+            --white: #FFFFFF;
+            --cream: #FAF8F3;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            background: var(--cream);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 100px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            font-weight: 400;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+
+        .meta {
+            font-size: 16px;
+            opacity: 0.85;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+        }
+
+        .section-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 18px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+            margin-top: 40px;
+        }
+
+        h4 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-light);
+            margin-bottom: 15px;
+            margin-top: 30px;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .stat-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Challenge Cards */
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .challenge-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+        }
+
+        .icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .challenge-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .challenge-description {
+            font-size: 16px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Pull Quote */
+        .pull-quote {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 50px;
+            border-radius: 16px;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pull-quote::before {
+            content: '"';
+            font-family: 'Crimson Pro', serif;
+            font-size: 200px;
+            position: absolute;
+            top: -40px;
+            left: 20px;
+            opacity: 0.1;
+            font-weight: 700;
+        }
+
+        .pull-quote-text {
+            font-family: 'Crimson Pro', serif;
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Recommendations */
+        .recommendation {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border-left: 6px solid var(--primary);
+        }
+
+        .rec-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            color: var(--white);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .rec-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .rec-objective {
+            background: var(--light-gray);
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .objective-label {
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .objective-text {
+            font-size: 18px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        /* Lists */
+        .action-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .action-list li {
+            padding-left: 40px;
+            position: relative;
+            margin-bottom: 15px;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .action-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        /* Impact Box */
+        .impact-box {
+            background: linear-gradient(135deg, rgba(244, 162, 97, 0.1) 0%, rgba(224, 122, 95, 0.1) 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border: 2px solid var(--accent-light);
+        }
+
+        .impact-label {
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .impact-text {
+            font-size: 17px;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin: 50px 0;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent-light);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 50px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 15px;
+            top: 5px;
+            width: 30px;
+            height: 30px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 5px solid var(--cream);
+        }
+
+        .timeline-phase {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            margin: 40px 0;
+        }
+
+        .chart-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Conclusion */
+        .conclusion {
+            background: var(--white);
+            padding: 60px;
+            border-radius: 16px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+            margin: 60px 0;
+        }
+
+        /* Key Insight Box */
+        .key-insight {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            color: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            margin: 40px 0;
+        }
+
+        .insight-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .insight-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .insight-text {
+            font-size: 17px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 42px;
+            }
+
+            h2 {
+                font-size: 36px;
+            }
+
+            h3 {
+                font-size: 26px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .challenge-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .recommendation {
+                padding: 30px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+            <div class="hero-content animate">
+                <span class="badge">Strategic Analysis 2026</span>
+                <h1>Home Building Finance Ireland</h1>
+                <p class="subtitle">Navigating Challenges, Unlocking Opportunities</p>
+                <p class="meta">Findings and Strategic Recommendations Report | January 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Executive Summary -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">00</span>
+                <h2>Executive Summary</h2>
+            </div>
+            
+            <p style="font-size: 20px; line-height: 1.8;">Home Building Finance Ireland (HBFI) faces significant challenges in fulfilling its mandate to address market gaps in residential development financing. This report identifies key challenges across market conditions, developer constraints, and operational effectiveness, and provides strategic recommendations to enhance HBFI's impact on Ireland's housing supply.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">1/3</div>
+                    <div class="stat-label">of HBFI-funded homes are apartments despite urban demand</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">strategic recommendations for enhanced impact</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">month implementation roadmap</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-World Challenges -->
+    <section style="background: var(--white);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2>Real-World Challenges</h2>
+            </div>
+
+            <p style="font-size: 19px; margin-bottom: 50px;">HBFI operates in a complex and evolving market environment. Through analysis of market conditions and stakeholder feedback, several interconnected challenges have been identified that affect HBFI's ability to maximize its impact on housing supply.</p>
+
+            <h3>Market-Related Challenges</h3>
+
+            <div class="challenge-grid">
+                <div class="challenge-card">
+                    <div class="icon-wrapper">🎯</div>
+                    <div class="challenge-title">Targeting Underserved Segments</div>
+                    <div class="challenge-description">The Irish development finance market has matured since HBFI's establishment. Alternative lenders are more active, creating risk that HBFI could displace private capital. Continuous market assessment and strategic targeting are essential to ensure additionality.</div>
+                </div>
+
+                <div class="challenge-card">
+                    <div class="icon-wrapper">🏢</div>
+                    <div class="challenge-title">Apartment Viability Crisis</div>
+                    <div class="challenge-description">Higher construction costs, greater capital intensity, cost inflation, and rising interest rates combine to make apartment developments severely challenged. Only 1/3 of HBFI-funded homes are apartments despite critical urban needs.</div>
+                </div>
+
+                <div class="challenge-card">
+                    <div class="icon-wrapper">🛣️</div>
+                    <div class="challenge-title">Infrastructure Gaps</div>
+                    <div class="challenge-description">Two critical segments remain underserved: land acquisition without planning permission, and infrastructure development. Planning uncertainties and judicial review risks compound these challenges.</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">HBFI Housing Mix vs. Urban Demand Profile</div>
+                <canvas id="housingMixChart" width="400" height="200"></canvas>
+            </div>
+
+            <h3>Developer-Specific Challenges</h3>
+
+            <div class="challenge-grid">
+                <div class="challenge-card">
+                    <div class="icon-wrapper">💼</div>
+                    <div class="challenge-title">SME Capital Constraints</div>
+                    <div class="challenge-description">Many SME housebuilders maintain healthy operations yet remain undercapitalized. Limited equity constrains borrowing, which limits scale, preventing capital accumulation—a vicious cycle reducing sector diversity.</div>
+                </div>
+
+                <div class="challenge-card">
+                    <div class="icon-wrapper">📋</div>
+                    <div class="challenge-title">Scheme Ineffectiveness</div>
+                    <div class="challenge-description">Government schemes like Croí Cónaithe aren't functioning as intended. Subsidy timing misaligns with cash flow needs, administrative barriers exclude smaller developers, and implementation gaps reduce impact.</div>
+                </div>
+            </div>
+
+            <div class="pull-quote">
+                <p class="pull-quote-text">Access to equity remains a major constraint for SME developers. Despite healthy trading, undercapitalization limits the diversity and resilience of Ireland's housebuilding sector.</p>
+            </div>
+
+            <h3>Operational Challenges for HBFI</h3>
+
+            <div class="key-insight">
+                <div class="insight-icon">⚖️</div>
+                <div class="insight-title">Scaling Funding Capacity</div>
+                <div class="insight-text">HBFI faces pressure to expand lending as housing deficits persist. Growth must be strategic—avoiding crowding out private lenders, maintaining credit standards, and ensuring each euro lent generates genuine additionality rather than substituting for available private finance.</div>
+            </div>
+
+            <div class="key-insight">
+                <div class="insight-icon">🔍</div>
+                <div class="insight-title">Identifying Evolving Market Gaps</div>
+                <div class="insight-text">Market conditions aren't static. Interest rates fluctuate, construction costs evolve, and lender appetites shift. HBFI requires sophisticated market intelligence and organizational agility to continuously adapt its offerings to emerging gaps.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Findings -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2>Key Findings</h2>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Primary Challenge Areas by Impact Severity</div>
+                <canvas id="challengeChart" width="400" height="250"></canvas>
+            </div>
+
+            <p style="font-size: 19px; margin-top: 40px;">Analysis reveals that HBFI's challenges cluster into three interconnected domains, each requiring targeted strategic responses. The apartment development viability crisis and SME capital constraints emerge as particularly acute issues with cascading effects across the housing sector.</p>
+        </div>
+    </section>
+
+    <!-- Strategic Recommendations -->
+    <section style="background: var(--white);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2>Strategic Recommendations</h2>
+            </div>
+
+            <!-- Recommendation 1 -->
+            <div class="recommendation">
+                <div class="rec-number">1</div>
+                <div class="rec-title">Enhanced Apartment Development Support</div>
+                
+                <div class="rec-objective">
+                    <div class="objective-label">Objective</div>
+                    <div class="objective-text">Increase HBFI-financed apartments from current 33% to at least 50% of units within three years.</div>
+                </div>
+
+                <h4>Proposed Actions</h4>
+                <ul class="action-list">
+                    <li>Develop specialized apartment financing products with terms reflecting higher capital intensity and longer construction periods</li>
+                    <li>Offer higher loan-to-cost ratios for viable apartment schemes to reduce equity requirements</li>
+                    <li>Provide patient development finance through extended construction timelines</li>
+                    <li>Consider mezzanine finance options to bridge equity gaps</li>
+                    <li>Partner with institutional investors for co-investment models on larger schemes</li>
+                </ul>
+
+                <div class="impact-box">
+                    <div class="impact-label">Expected Impact</div>
+                    <div class="impact-text">This focused approach would directly address urban housing shortages, support densification policies, and unlock apartment development that would not otherwise proceed due to financing constraints.</div>
+                </div>
+            </div>
+
+            <!-- Recommendation 2 -->
+            <div class="recommendation">
+                <div class="rec-number">2</div>
+                <div class="rec-title">Land and Infrastructure Financing Facility</div>
+                
+                <div class="rec-objective">
+                    <div class="objective-label">Objective</div>
+                    <div class="objective-text">Create a dedicated facility to finance land acquisition and infrastructure development, addressing two critical market gaps simultaneously.</div>
+                </div>
+
+                <h4>Proposed Actions</h4>
+                <ul class="action-list">
+                    <li>Establish land acquisition fund allowing developers to secure sites before planning permission</li>
+                    <li>Provide infrastructure development loans for enabling works (roads, utilities, services)</li>
+                    <li>Structure loans with flexible repayment terms aligned to development cash flows and planning risks</li>
+                    <li>Develop standardized due diligence processes for pre-planning land acquisition</li>
+                    <li>Consider partial government guarantees to manage risk in this higher-risk segment</li>
+                </ul>
+
+                <div class="impact-box">
+                    <div class="impact-label">Expected Impact</div>
+                    <div class="impact-text">This facility would accelerate development timelines, reduce land banking by institutional investors, and particularly benefit SME developers who currently cannot compete for strategic sites or afford infrastructure costs.</div>
+                </div>
+            </div>
+
+            <!-- Recommendation 3 -->
+            <div class="recommendation">
+                <div class="rec-number">3</div>
+                <div class="rec-title">SME Developer Support Program</div>
+                
+                <div class="rec-objective">
+                    <div class="objective-label">Objective</div>
+                    <div class="objective-text">Build capacity and competitiveness among SME developers to diversify and strengthen Ireland's housebuilding sector.</div>
+                </div>
+
+                <h4>Proposed Actions</h4>
+                <ul class="action-list">
+                    <li>Create dedicated SME development finance stream with higher loan-to-value ratios</li>
+                    <li>Establish quasi-equity facility providing subordinated capital to developers with strong track records</li>
+                    <li>Implement technical assistance program improving project planning and financial management</li>
+                    <li>Develop pipeline development program from land identification through to shovel-ready status</li>
+                    <li>Create networking platforms connecting SME developers with investors and stakeholders</li>
+                </ul>
+
+                <div class="impact-box">
+                    <div class="impact-label">Expected Impact</div>
+                    <div class="impact-text">Strengthening SME developers would increase competition, innovation, and total sector capacity while reducing market concentration. This diversification would make housing supply more resilient and responsive.</div>
+                </div>
+            </div>
+
+            <!-- Recommendation 4 -->
+            <div class="recommendation">
+                <div class="rec-number">4</div>
+                <div class="rec-title">Government Scheme Coordination and Reform</div>
+                
+                <div class="rec-objective">
+                    <div class="objective-label">Objective</div>
+                    <div class="objective-text">Improve effectiveness of housing support schemes and ensure HBFI financing complements rather than duplicates these programs.</div>
+                </div>
+
+                <h4>Proposed Actions</h4>
+                <ul class="action-list">
+                    <li>Advocate for Croí Cónaithe reform to improve SME accessibility through earlier subsidy payment</li>
+                    <li>Develop integrated financing packages combining HBFI loans with government subsidies</li>
+                    <li>Establish formal coordination mechanisms between HBFI and relevant departments</li>
+                    <li>Provide government with market intelligence from HBFI lending to inform scheme design</li>
+                    <li>Consider HBFI's role in administering or co-financing government housing programs</li>
+                </ul>
+
+                <div class="impact-box">
+                    <div class="impact-label">Expected Impact</div>
+                    <div class="impact-text">Better coordination would ensure public resources work together effectively, reduce overlap and gaps, and maximize the total impact of state intervention in housing finance.</div>
+                </div>
+            </div>
+
+            <!-- Recommendation 5 -->
+            <div class="recommendation">
+                <div class="rec-number">5</div>
+                <div class="rec-title">Market Intelligence and Adaptive Strategy</div>
+                
+                <div class="rec-objective">
+                    <div class="objective-label">Objective</div>
+                    <div class="objective-text">Build organizational capacity to continuously identify evolving market gaps and adapt HBFI's strategy and products accordingly.</div>
+                </div>
+
+                <h4>Proposed Actions</h4>
+                <ul class="action-list">
+                    <li>Establish dedicated market intelligence function conducting regular analysis of finance market conditions</li>
+                    <li>Implement quarterly surveys of developers to identify emerging financing constraints</li>
+                    <li>Create formal product development process allowing rapid design and launch of new products</li>
+                    <li>Develop KPIs tracking additionality and market impact</li>
+                    <li>Publish regular market reports sharing insights to increase industry transparency</li>
+                </ul>
+
+                <div class="impact-box">
+                    <div class="impact-label">Expected Impact</div>
+                    <div class="impact-text">Enhanced market intelligence would enable HBFI to remain agile and relevant as conditions change, maximizing contribution to housing supply by focusing resources where they create greatest additionality.</div>
+                </div>
+            </div>
+
+            <!-- Recommendation 6 -->
+            <div class="recommendation">
+                <div class="rec-number">6</div>
+                <div class="rec-title">Strategic Capacity Expansion</div>
+                
+                <div class="rec-objective">
+                    <div class="objective-label">Objective</div>
+                    <div class="objective-text">Scale HBFI's lending capacity in alignment with housing policy targets while maintaining focus on additionality and credit quality.</div>
+                </div>
+
+                <h4>Proposed Actions</h4>
+                <ul class="action-list">
+                    <li>Secure government commitment to capital increases supporting expanded lending</li>
+                    <li>Build internal capacity through strategic hiring in underwriting and portfolio management</li>
+                    <li>Develop partnerships with institutional investors for co-lending arrangements</li>
+                    <li>Implement technology systems supporting higher volumes while maintaining standards</li>
+                    <li>Maintain strict additionality testing to ensure expansion focuses on genuine gaps</li>
+                </ul>
+
+                <div class="impact-box">
+                    <div class="impact-label">Expected Impact</div>
+                    <div class="impact-text">Strategic expansion would enable HBFI to meet the scale of financing required to achieve national housing targets while preserving its core mission of addressing market failures rather than displacing private capital.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementation Timeline -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2>Implementation Roadmap</h2>
+            </div>
+
+            <p style="font-size: 19px; margin-bottom: 50px;">Based on urgency, potential impact, and feasibility, the following phased implementation sequence is recommended:</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-phase">Phase 1: Foundation Building (Months 1-6)</div>
+                    <div class="timeline-content">
+                        <ul class="action-list">
+                            <li>Establish market intelligence function</li>
+                            <li>Begin government coordination discussions</li>
+                            <li>Design enhanced apartment development products</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-phase">Phase 2: Program Launch (Months 7-12)</div>
+                    <div class="timeline-content">
+                        <ul class="action-list">
+                            <li>Launch apartment development support program</li>
+                            <li>Initiate SME developer support program</li>
+                            <li>Begin capacity expansion planning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-phase">Phase 3: Full Implementation (Months 13-24)</div>
+                    <div class="timeline-content">
+                        <ul class="action-list">
+                            <li>Establish land and infrastructure facility</li>
+                            <li>Execute strategic capacity expansion</li>
+                            <li>Achieve integrated government scheme coordination</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Expected Impact Trajectory Over 24 Months</div>
+                <canvas id="impactChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section style="background: var(--white);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2>Conclusion</h2>
+            </div>
+
+            <div class="conclusion">
+                <p style="font-size: 19px;">Home Building Finance Ireland operates in a complex and evolving market environment characterized by significant financing gaps that constrain housing supply. The challenges identified in this report—from apartment development viability to SME developer capital constraints to infrastructure financing—represent genuine market failures where HBFI intervention can create substantial additionality.</p>
+
+                <p style="font-size: 19px; margin-top: 25px;">The recommendations provided offer a strategic pathway for HBFI to enhance its impact on Ireland's housing crisis. By focusing on underserved segments, building SME developer capacity, improving coordination with government programs, and maintaining adaptive market intelligence, HBFI can maximize its contribution to housing supply while preserving fiscal prudence and avoiding market distortion.</p>
+
+                <div class="pull-quote" style="margin-top: 50px;">
+                    <p class="pull-quote-text">Success requires sustained commitment from government, strategic capacity building within HBFI, and ongoing responsiveness to evolving market conditions.</p>
+                </div>
+
+                <p style="font-size: 19px; margin-top: 40px;">Implementation of these recommendations should begin immediately, with early focus on building the market intelligence capabilities and stakeholder relationships that will enable effective execution of more complex initiatives in subsequent phases. The potential rewards—accelerated housing delivery, a more diverse and resilient development sector, and better alignment of public resources—make this effort essential to addressing Ireland's housing challenge.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Housing Mix Chart
+        const housingMixCtx = document.getElementById('housingMixChart').getContext('2d');
+        new Chart(housingMixCtx, {
+            type: 'bar',
+            data: {
+                labels: ['HBFI Current Portfolio', 'Urban Demand Profile'],
+                datasets: [
+                    {
+                        label: 'Apartments',
+                        data: [33, 65],
+                        backgroundColor: '#E07A5F',
+                    },
+                    {
+                        label: 'Houses',
+                        data: [67, 35],
+                        backgroundColor: '#2D6A4F',
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+
+        // Challenge Chart
+        const challengeCtx = document.getElementById('challengeChart').getContext('2d');
+        new Chart(challengeCtx, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    'Apartment Viability',
+                    'SME Capital Constraints',
+                    'Infrastructure Gaps',
+                    'Market Targeting',
+                    'Scheme Effectiveness',
+                    'Capacity Scaling'
+                ],
+                datasets: [{
+                    data: [25, 22, 18, 15, 12, 8],
+                    backgroundColor: [
+                        '#E07A5F',
+                        '#F4A261',
+                        '#2D6A4F',
+                        '#1A4D2E',
+                        '#E9C46A',
+                        '#264653'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                    }
+                }
+            }
+        });
+
+        // Impact Trajectory Chart
+        const impactCtx = document.getElementById('impactChart').getContext('2d');
+        new Chart(impactCtx, {
+            type: 'line',
+            data: {
+                labels: ['Month 0', 'Month 6', 'Month 12', 'Month 18', 'Month 24'],
+                datasets: [
+                    {
+                        label: 'Apartment Development',
+                        data: [33, 38, 43, 47, 50],
+                        borderColor: '#E07A5F',
+                        backgroundColor: 'rgba(224, 122, 95, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'SME Developer Capacity',
+                        data: [100, 110, 130, 155, 180],
+                        borderColor: '#2D6A4F',
+                        backgroundColor: 'rgba(45, 106, 79, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'Overall Impact Index',
+                        data: [100, 115, 140, 170, 210],
+                        borderColor: '#F4A261',
+                        backgroundColor: 'rgba(244, 162, 97, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
